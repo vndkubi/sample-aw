@@ -1,0 +1,15 @@
+sequenceDiagram
+    actor User
+    participant Controller
+    participant Logic
+    participant DAO_or_Client as DAO/Client
+    participant External as External System
+
+    User->>Controller: HTTP request
+    Controller->>Logic: validate + delegate
+    Logic->>DAO_or_Client: execute business operation
+    DAO_or_Client-->>Logic: data/result
+    Logic-->>Controller: response DTO / error
+    Controller-->>User: HTTP status + payload
+
+    Note over Logic,DAO_or_Client: Add alternative paths for validation failure, not found, conflict, external timeout
